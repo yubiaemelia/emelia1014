@@ -1,0 +1,101 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title="Contact Hanabi Print — Let's make something"
+	description="Tell Hanabi Print what you're dreaming up. Get in touch about custom stationery, packaging and print finishing."
+>
+	<section class="contact-intro page-width">
+		<div><p class="eyebrow"><span class="eyebrow-dot"></span> Your idea looks good on paper</p><h1>Let's make<br /><em>something good.</em></h1></div>
+		<p class="contact-lead">Have a project in mind, a question, or just want to talk paper? We'd love to hear from you.</p>
+	</section>
+	<section class="contact-content page-width">
+		<div class="contact-details">
+			<div class="detail-block"><span>EMAIL US</span><a href="mailto:hello@hanabiprint.com">hello@hanabiprint.com <span aria-hidden="true">↗</span></a></div>
+			<div class="detail-block"><span>FIND THE STUDIO</span><p>Philippines<br />Working everywhere by email</p></div>
+			<div class="detail-block"><span>STUDIO HOURS</span><p>Monday — Friday<br />9:00 AM — 5:00 PM (PHT)</p></div>
+			<p class="reply-note"><span class="reply-dot"></span> Real people, real replies. Usually within two working days.</p>
+		</div>
+		<form class="inquiry-form" id="inquiry-form">
+			<div class="form-heading"><h2>Tell us a little about it.</h2><p>We'll take it from here.</p></div>
+			<div class="field-row">
+				<label>Your name<input name="name" autocomplete="name" placeholder="How should we call you?" required /></label>
+				<label>Your email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
+			</div>
+			<label>What are you dreaming up?
+				<select name="project">
+					<option value="Not sure yet">Choose a project type</option>
+					<option>Paper goods</option>
+					<option>Packaging</option>
+					<option>Finishing touches</option>
+					<option>A bit of everything</option>
+					<option>Something else</option>
+				</select>
+			</label>
+			<label>Tell us more<textarea name="details" rows="5" placeholder="A few details, a deadline, a big idea — anything helps." required></textarea></label>
+			<div class="form-submit"><button class="button button-dark" type="submit">Send your note <span aria-hidden="true">↗</span></button><span>Opens a new email to our studio.</span></div>
+		</form>
+	</section>
+	<section class="contact-signoff"><p>Can't wait to see what you're thinking up. <em>— Hanabi</em></p></section>
+</BaseLayout>
+
+<script>
+	const inquiryForm = document.querySelector<HTMLFormElement>("#inquiry-form");
+
+	inquiryForm?.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const formData = new FormData(inquiryForm);
+		const fields = ["name", "email", "project", "details"] as const;
+		const body = fields
+			.map((field) => `${field[0].toUpperCase()}${field.slice(1)}: ${formData.get(field)}`)
+			.join("\n\n");
+		const subject = encodeURIComponent(`Print inquiry from ${formData.get("name")}`);
+		window.location.href = `mailto:hello@hanabiprint.com?subject=${subject}&body=${encodeURIComponent(body)}`;
+	});
+</script>
+
+<style>
+	.page-width { width: min(100% - 9vw, 1320px); margin-inline: auto; }
+	.eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 22px; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+	.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #777; }
+	h1 { margin: 0; font-size: clamp(3.4rem, 7.5vw, 7rem); font-weight: 500; line-height: .9; letter-spacing: -.09em; }
+	h1 em, .contact-signoff em { font-family: var(--serif); font-weight: 400; }
+	.contact-intro { display: flex; align-items: end; justify-content: space-between; gap: 3rem; padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: 48px; }
+	.contact-lead { max-width: 290px; margin: 0 0 5px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+	.contact-content { display: grid; grid-template-columns: .8fr 1.3fr; gap: 9vw; padding-top: 40px; padding-bottom: 90px; border-top: 1px solid var(--line); }
+	.contact-details { display: flex; flex-direction: column; align-items: flex-start; gap: 30px; }
+	.detail-block > span { display: block; margin-bottom: 10px; color: var(--muted); font-size: 9px; letter-spacing: .13em; }
+	.detail-block > a { font-size: 14px; }
+	.detail-block > a span { padding-left: 8px; }
+	.detail-block p { margin: 0; font-size: 12px; line-height: 1.7; }
+	.reply-note { display: flex; align-items: flex-start; gap: 9px; max-width: 250px; margin: 3px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+	.reply-dot { flex: 0 0 7px; width: 7px; height: 7px; margin-top: 4px; border-radius: 50%; background: #777; }
+	.form-heading { margin-bottom: 28px; }
+	h2 { margin: 0 0 7px; font-size: 22px; font-weight: 500; letter-spacing: -.05em; }
+	.form-heading p { margin: 0; color: var(--muted); font-size: 11px; }
+	.inquiry-form { display: grid; gap: 20px; }
+	label { display: grid; gap: 9px; font-size: 10px; }
+	input, textarea, select { width: 100%; padding: 13px 0; border: 0; border-bottom: 1px solid #c9c9c9; border-radius: 0; outline: 0; color: var(--ink); background: transparent; font-size: 12px; }
+	input:focus, textarea:focus, select:focus { border-color: #737373; }
+	input::placeholder, textarea::placeholder { color: #a0a0a0; }
+	textarea { resize: vertical; }
+	.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+	.form-submit { display: flex; align-items: center; gap: 16px; }
+	.button { display: inline-flex; align-items: center; gap: 24px; padding: 14px 18px; border: 0; border-radius: 99px; color: white; background: var(--ink); font-size: 11px; cursor: pointer; }
+	.form-submit > span { color: var(--muted); font-size: 10px; }
+	.contact-signoff { display: grid; min-height: 130px; place-items: center; padding: 25px; background: #ebebeb; text-align: center; }
+	.contact-signoff p { margin: 0; font-family: var(--serif); font-size: clamp(17px, 2.5vw, 24px); }
+	.contact-signoff em { color: #777; }
+	@media (max-width: 760px) {
+		.page-width { width: min(100% - 36px, 600px); }
+		.contact-intro { align-items: flex-start; flex-direction: column; gap: 20px; padding-top: 55px; }
+		.contact-content { grid-template-columns: 1fr; gap: 48px; padding-top: 30px; padding-bottom: 60px; }
+		.contact-details { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+		.reply-note { grid-column: 1 / -1; }
+	}
+	@media (max-width: 480px) {
+		.field-row { grid-template-columns: 1fr; }
+		.contact-details { grid-template-columns: 1fr; }
+	}
+</style>

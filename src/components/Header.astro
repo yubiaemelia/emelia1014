@@ -1,0 +1,23 @@
+---
+const { currentPath = "/" } = Astro.props;
+const links = [
+	{ label: "Home", href: "/" },
+	{ label: "Services", href: "/Services" },
+	{ label: "Projects", href: "/Projects" },
+	{ label: "About", href: "/About" },
+	{ label: "Contact", href: "/Contact" },
+];
+---
+
+<header class="site-header">
+	<a class="wordmark" href="/" aria-label="Hanabi Print home">
+		<span class="brand-mark" aria-hidden="true">H<span>✳</span></span>
+		<span>hanabi<span class="wordmark-light">print</span></span>
+	</a>
+	<nav class="main-nav" aria-label="Main navigation">
+		{links.map(({ label, href }) => (
+			<a href={href} aria-current={currentPath === href ? "page" : undefined}>{label}</a>
+		))}
+	</nav>
+	<a class="header-cta" href="/Contact">Let's print <span aria-hidden="true">↗</span></a>
+</header>
