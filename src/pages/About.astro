@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title="About Hanabi Print — A print studio with heart"
+	description="Meet Hanabi Print: an independent print studio making thoughtful paper goods, packaging and details in the Philippines."
+>
+	<section class="about-hero page-width">
+		<div><p class="eyebrow"><span class="eyebrow-dot"></span> A small studio with a big love for paper</p><h1>We believe<br />in <em>the feeling.</em></h1></div>
+		<div class="about-art" aria-label="Abstract arrangement of colored paper shapes">
+			<div class="art-orbit"><span></span><i>✳</i></div>
+			<div class="art-paper"><span>MAKE<br />SOMETHING<br /><em>matter.</em></span><small>HANABI PRINT STUDIO</small></div>
+			<p>Good ideas<br />take shape here.</p>
+		</div>
+	</section>
+	<section class="about-story page-width">
+		<p class="eyebrow">A note from the studio</p>
+		<div><h2>Print is a little pause<br />in a very <em>fast world.</em></h2><p>Hanabi Print began with a simple thought: the things we make and share should feel as good as the ideas behind them. We're an independent studio for people who care about the details — the texture of a page, the colour of an ink, the moment someone opens a package made just for them.</p><p>We bring a hands-on, thoughtful approach to every project, making the process feel personal from the first hello to the final delivery.</p></div>
+	</section>
+	<section class="about-values">
+		<div class="page-width">
+			<p class="eyebrow">What matters to us</p>
+			<div class="values-grid">
+				<article><span>01</span><h3>Thoughtful by nature</h3><p>We listen before we print. The best solution is the one that makes sense for your idea.</p></article>
+				<article><span>02</span><h3>Details make the difference</h3><p>Paper weight, colour, finish — small choices can turn a nice piece into a memorable one.</p></article>
+				<article><span>03</span><h3>Better, together</h3><p>Good work comes from good collaboration. We keep it open, easy and human.</p></article>
+			</div>
+		</div>
+	</section>
+	<section class="about-bottom page-width"><p>Let's put a little<br /><em>something good</em> into the world.</p><a class="button button-dark" href="/Contact">Meet us at hello <span aria-hidden="true">↗</span></a></section>
+</BaseLayout>
+
+<style>
+	.page-width { width: min(100% - 9vw, 1320px); margin-inline: auto; }
+	.eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 22px; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+	.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #777; }
+	h1 { margin: 0; font-size: clamp(3.8rem, 8vw, 7.3rem); font-weight: 500; line-height: .87; letter-spacing: -.09em; }
+	h1 em, h2 em, .about-bottom em { font-family: var(--serif); font-weight: 400; }
+	.about-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 6vw; padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: 75px; }
+	.about-art { position: relative; min-height: 390px; overflow: hidden; background: #dedede; }
+	.art-orbit { position: absolute; top: 16%; left: 18%; display: grid; width: 55%; aspect-ratio: 1; place-items: center; border: 1px solid #929292; border-radius: 50%; }
+	.art-orbit::before, .art-orbit::after { position: absolute; inset: 12%; border: 1px solid #929292; border-radius: 50%; content: ""; }
+	.art-orbit::after { inset: 25%; }
+	.art-orbit span { z-index: 1; width: 28%; aspect-ratio: 1; border-radius: 50%; background: var(--gray-dark); }
+	.art-orbit i { position: absolute; top: -21px; right: 12%; color: #777; font-size: 37px; font-style: normal; }
+	.art-paper { position: absolute; top: 23%; right: 9%; display: flex; width: 37%; aspect-ratio: .77; flex-direction: column; justify-content: center; padding: 8%; transform: rotate(9deg); color: #f2f2f2; background: #4a4a4a; box-shadow: 0 15px 25px rgba(0, 0, 0, .15); }
+	.art-paper > span { font-size: clamp(16px, 2.5vw, 29px); font-weight: 600; line-height: .85; letter-spacing: -.08em; }
+	.art-paper em { font-family: var(--serif); font-weight: 400; }
+	.art-paper small { position: absolute; bottom: 8%; font-size: 5px; letter-spacing: .12em; }
+	.about-art > p { position: absolute; bottom: 8%; left: 8%; margin: 0; color: #595959; font-family: var(--serif); font-size: 15px; font-style: italic; line-height: 1.15; }
+	.about-story { display: grid; grid-template-columns: .8fr 2fr; gap: 2rem; padding: 42px 0 88px; border-top: 1px solid var(--line); }
+	.about-story .eyebrow { margin-top: 8px; }
+	h2 { margin: 0 0 22px; font-size: clamp(2.2rem, 4.5vw, 4.2rem); font-weight: 500; line-height: .98; letter-spacing: -.08em; }
+	.about-story div > p { max-width: 550px; margin: 0 0 15px; color: var(--muted); font-size: 13px; line-height: 1.85; }
+	.about-values { padding: 58px 0 67px; background: #ebebeb; }
+	.values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+	.values-grid article { padding-top: 14px; border-top: 1px solid #d5d5d5; }
+	.values-grid span { color: var(--muted); font-size: 10px; }
+	h3 { margin: 25px 0 10px; font-size: 17px; font-weight: 500; letter-spacing: -.04em; }
+	.values-grid p { max-width: 260px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+	.about-bottom { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-top: 80px; padding-bottom: 80px; }
+	.about-bottom > p { margin: 0; font-size: clamp(2rem, 4vw, 3.8rem); line-height: .98; letter-spacing: -.08em; }
+	.about-bottom em { color: #747474; }
+	.button { display: inline-flex; gap: 22px; padding: 15px 19px; border-radius: 99px; color: white; background: var(--ink); font-size: 11px; white-space: nowrap; }
+	@media (max-width: 760px) {
+		.page-width { width: min(100% - 36px, 600px); }
+		.about-hero { grid-template-columns: 1fr; gap: 35px; padding-top: 55px; padding-bottom: 50px; }
+		.about-art { min-height: min(90vw, 390px); }
+		.about-story { grid-template-columns: 1fr; gap: 14px; padding: 30px 0 55px; }
+		.values-grid { grid-template-columns: 1fr; gap: 30px; }
+		.about-bottom { align-items: flex-start; flex-direction: column; padding: 58px 0; }
+	}
+</style>

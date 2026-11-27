@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title="A little magic, in print — Hanabi Print"
+	description="Meet the Hanabi Print approach: expressive ideas, considered materials and finishing made for keeps."
+>
+	<section class="hero-page page-width">
+		<div class="hero-copy">
+			<p class="eyebrow"><span class="eyebrow-dot"></span> A little magic, in print</p>
+			<h1>Ideas have<br />a way of <em>glowing.</em></h1>
+			<p class="lead">We help good ideas find their way into the world — one beautifully considered printed piece at a time.</p>
+			<a class="button button-dark" href="/Contact">Bring us your idea <span aria-hidden="true">↗</span></a>
+		</div>
+		<div class="hero-visual" aria-label="Abstract illustration of a glowing star on printed paper">
+			<div class="visual-index">HANABI / 001</div>
+			<div class="glow-shape"><span>✳</span></div>
+			<p class="visual-phrase">A spark<br />is a <em>start.</em></p>
+			<div class="visual-caption"><span>PRINTED WITH INTENTION</span><span>2025—∞</span></div>
+		</div>
+	</section>
+	<section class="promise page-width">
+		<p class="eyebrow">The Hanabi feeling</p>
+		<div><h2>Not just ink on paper.<br /><em>A feeling you can hold.</em></h2><p>We believe the best print makes you pause. It feels good in your hands, says something true, and sticks around long after the first look.</p></div>
+	</section>
+	<section class="hero-values">
+		<div class="page-width value-grid">
+			<div><span>01</span><h3>Made with care</h3><p>Every stock, colour and finish is chosen with your idea in mind.</p></div>
+			<div><span>02</span><h3>Good to work with</h3><p>Clear answers, thoughtful guidance and a real person in your corner.</p></div>
+			<div><span>03</span><h3>Meant to be kept</h3><p>Print that feels considered now — and still matters later.</p></div>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.page-width { width: min(100% - 9vw, 1320px); margin-inline: auto; }
+	.hero-page { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2.5rem, 8vw, 8rem); padding-top: clamp(4rem, 9vw, 8rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
+	.eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 23px; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+	.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #777; }
+	h1 { margin: 0 0 23px; font-size: clamp(3.6rem, 7vw, 6.7rem); font-weight: 500; line-height: .9; letter-spacing: -.09em; }
+	h1 em, h2 em { font-family: var(--serif); font-weight: 400; }
+	.lead { max-width: 380px; margin: 0 0 27px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+	.button { display: inline-flex; gap: 25px; padding: 15px 19px; border-radius: 99px; color: white; background: var(--ink); font-size: 12px; }
+	.hero-visual { position: relative; display: grid; min-height: 460px; overflow: hidden; place-items: center; background: #e8e8e8; }
+	.visual-index, .visual-caption { position: absolute; right: 20px; left: 20px; display: flex; justify-content: space-between; color: #777; font-size: 8px; letter-spacing: .15em; }
+	.visual-index { top: 20px; }
+	.visual-caption { bottom: 20px; }
+	.glow-shape { position: absolute; top: 19%; left: 29%; display: grid; width: 45%; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--gray-dark); box-shadow: 0 0 0 25px rgba(0, 0, 0, .1), 0 0 0 52px rgba(0, 0, 0, .05); transform: rotate(-12deg); }
+	.glow-shape span { color: var(--gray-light); font-size: clamp(80px, 13vw, 155px); line-height: 1; }
+	.visual-phrase { position: absolute; right: 9%; bottom: 14%; margin: 0; color: var(--ink); font-size: clamp(25px, 4vw, 48px); font-weight: 600; line-height: .9; letter-spacing: -.09em; }
+	.visual-phrase em { font-family: var(--serif); font-weight: 400; }
+	.promise { display: grid; grid-template-columns: .8fr 2fr; gap: 2rem; padding: 45px 0 88px; border-top: 1px solid var(--line); }
+	.promise .eyebrow { margin-top: 10px; }
+	h2 { margin: 0 0 18px; font-size: clamp(2rem, 4vw, 3.8rem); font-weight: 500; line-height: 1; letter-spacing: -.07em; }
+	.promise div > p { max-width: 470px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+	.hero-values { padding: 58px 0; background: #ebebeb; }
+	.value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+	.value-grid > div { padding-top: 15px; border-top: 1px solid #d5d5d5; }
+	.value-grid span { color: var(--muted); font-size: 10px; }
+	h3 { margin: 26px 0 10px; font-size: 17px; font-weight: 500; letter-spacing: -.04em; }
+	.value-grid p { max-width: 260px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+	@media (max-width: 760px) {
+		.page-width { width: min(100% - 36px, 600px); }
+		.hero-page { grid-template-columns: 1fr; gap: 38px; padding: 55px 0; }
+		.hero-visual { min-height: min(100vw, 430px); }
+		.promise { grid-template-columns: 1fr; gap: 12px; padding: 30px 0 60px; }
+		.value-grid { grid-template-columns: 1fr; gap: 32px; }
+	}
+</style>

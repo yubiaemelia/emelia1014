@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const projects = [
+	{ number: "01", name: "Good Things Club", kind: "Brand stationery", art: "good-things" },
+	{ number: "02", name: "Sunday Market", kind: "Packaging & labels", art: "sunday-market" },
+	{ number: "03", name: "Little Moments", kind: "Wedding suite", art: "little-moments" },
+	{ number: "04", name: "Room to Bloom", kind: "Art print series", art: "room-to-bloom" },
+];
+---
+
+<BaseLayout
+	title="Selected projects — Hanabi Print"
+	description="A selection of print projects, paper goods and packaging made with care at Hanabi Print."
+>
+	<section class="projects-intro page-width">
+		<div><p class="eyebrow"><span class="eyebrow-dot"></span> A few things we've made</p><h1>Good ideas,<br /><em>out in the world.</em></h1></div>
+		<p class="intro-note">Every project starts with a conversation and ends with something you can hold onto.</p>
+	</section>
+	<section class="project-grid page-width" aria-label="Selected print projects">
+		{projects.map((project) => (
+			<article class="project-card">
+				<div class={`project-art ${project.art}`} aria-label={`${project.name} print project`}>
+					{project.art === "good-things" && <div class="good-poster"><span>GOOD<br />THINGS</span><i>✳</i><small>CLUB / GOODS FOR GOOD DAYS</small></div>}
+					{project.art === "sunday-market" && <div class="market-bag"><span>the<br /><em>sunday</em><br />market</span><i>FRESH FINDS · GOOD TIMES</i></div>}
+					{project.art === "little-moments" && <div class="wedding-card"><small>WITH FULL HEARTS</small><span>the<br /><em>little</em><br />moments</span><i>ARE THE BIG ONES</i></div>}
+					{project.art === "room-to-bloom" && <div class="bloom-print"><span>ROOM<br /><em>TO</em><br />BLOOM</span><i>✳</i></div>}
+				</div>
+				<div class="project-caption"><span>{project.number} / {project.name}</span><span>{project.kind}</span></div>
+			</article>
+		))}
+	</section>
+	<section class="project-outro">
+		<div class="page-width outro-inner"><p class="eyebrow">Yours could be next</p><h2>Have an idea<br /><em>we can bring to life?</em></h2><a class="button button-dark" href="/Contact">Start a project <span aria-hidden="true">↗</span></a></div>
+	</section>
+</BaseLayout>
+
+<style>
+	.page-width { width: min(100% - 9vw, 1320px); margin-inline: auto; }
+	.eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 22px; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+	.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #777; }
+	h1 { margin: 0; font-size: clamp(3.4rem, 7.5vw, 7rem); font-weight: 500; line-height: .9; letter-spacing: -.09em; }
+	h1 em, h2 em { font-family: var(--serif); font-weight: 400; }
+	.projects-intro { display: flex; align-items: end; justify-content: space-between; gap: 3rem; padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: 48px; }
+	.intro-note { max-width: 260px; margin: 0 0 5px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+	.project-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; row-gap: 45px; }
+	.project-card:nth-child(even) { margin-top: 85px; }
+	.project-art { position: relative; display: grid; min-height: 390px; overflow: hidden; place-items: center; }
+	.good-things { background: #e4e4e4; }
+	.good-poster { position: relative; display: flex; width: 48%; aspect-ratio: .75; flex-direction: column; justify-content: center; padding: 9%; transform: rotate(-5deg); color: #f5f5f5; background: #555; box-shadow: 0 16px 30px rgba(0, 0, 0, .13); }
+	.good-poster span { position: relative; z-index: 1; font-size: clamp(27px, 5vw, 56px); font-weight: 700; line-height: .78; letter-spacing: -.09em; }
+	.good-poster i { position: absolute; top: 17%; right: 12%; color: #ddd; font-size: 50px; font-style: normal; }
+	.good-poster small { position: absolute; bottom: 8%; font-size: 6px; letter-spacing: .13em; }
+	.sunday-market { background: #eaeaea; }
+	.market-bag { position: relative; display: flex; width: 47%; aspect-ratio: .8; flex-direction: column; align-items: center; justify-content: center; transform: rotate(4deg); color: #393939; background: #f3f3f3; box-shadow: 0 16px 30px rgba(0, 0, 0, .13); }
+	.market-bag::before { position: absolute; top: -25px; left: 30%; width: 40%; height: 40px; border: 2px solid #6d6d6d; border-bottom: 0; border-radius: 30px 30px 0 0; content: ""; }
+	.market-bag span { text-align: center; font-size: clamp(22px, 4vw, 43px); font-weight: 600; line-height: .75; letter-spacing: -.09em; }
+	.market-bag em { font-family: var(--serif); font-size: 1.1em; font-weight: 400; }
+	.market-bag i { position: absolute; bottom: 13%; font-size: 6px; font-style: normal; letter-spacing: .1em; }
+	.little-moments { background: #ddd; }
+	.wedding-card { display: flex; width: 54%; aspect-ratio: .72; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-2deg); color: #555; background: #f2f2f2; box-shadow: 0 16px 30px rgba(0, 0, 0, .13); }
+	.wedding-card small, .wedding-card i { font-size: 6px; letter-spacing: .13em; }
+	.wedding-card span { margin: 25px 0; text-align: center; font-size: clamp(24px, 4.5vw, 50px); font-weight: 500; line-height: .74; letter-spacing: -.08em; }
+	.wedding-card em { font-family: var(--serif); font-weight: 400; }
+	.wedding-card i { font-style: normal; }
+	.room-to-bloom { background: #e4e4e4; }
+	.bloom-print { position: relative; display: grid; width: 48%; aspect-ratio: .76; place-items: center; transform: rotate(5deg); color: #4b4b4b; background: #bbb; box-shadow: 0 16px 30px rgba(0, 0, 0, .13); }
+	.bloom-print span { position: relative; z-index: 1; font-size: clamp(25px, 4.5vw, 49px); font-weight: 700; line-height: .78; letter-spacing: -.1em; }
+	.bloom-print em { font-family: var(--serif); font-weight: 400; }
+	.bloom-print i { position: absolute; top: 12%; right: 10%; color: #555; font-size: 40px; font-style: normal; }
+	.project-caption { display: flex; justify-content: space-between; gap: 1rem; padding-top: 13px; font-size: 10px; }
+	.project-caption span:last-child { color: var(--muted); }
+	.project-outro { margin-top: 95px; padding: 70px 0; background: var(--gray-light); }
+	.outro-inner { position: relative; }
+	.outro-inner .eyebrow { color: #626262; }
+	h2 { margin: 0 0 27px; font-size: clamp(2.7rem, 6vw, 5.5rem); font-weight: 500; line-height: .9; letter-spacing: -.08em; }
+	.button { display: inline-flex; gap: 23px; padding: 14px 18px; border-radius: 99px; color: white; background: var(--ink); font-size: 11px; }
+	@media (max-width: 760px) {
+		.page-width { width: min(100% - 36px, 600px); }
+		.projects-intro { align-items: flex-start; flex-direction: column; gap: 20px; padding-top: 55px; }
+		.project-grid { grid-template-columns: 1fr; row-gap: 30px; }
+		.project-card:nth-child(even) { margin-top: 0; }
+		.project-art { min-height: min(95vw, 430px); }
+		.project-caption { font-size: 9px; }
+		.project-outro { margin-top: 65px; padding: 55px 0; }
+	}
+</style>
